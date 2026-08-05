@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --brand-navy: #002b5b;
+  --brand-navy-deep: #021a38;
+  --brand-red: #8b1e2d;
+  --brand-red-deep: #8c2719;
+  --marigold: #c9852a;
+  --marigold-deep: #a86a1a;
+
+  --paper: #fbf8f1;
+  --paper-2: #f2ecdd;
+  --card: #ffffff;
+
+  --text: #1d2634;
+  --muted: #5c6577;
+  --faint: #8991a0;
+
+  --line: rgba(3, 43, 85, 0.14);
+  --rule: rgba(3, 43, 85, 0.07);
+  --shadow: 0 18px 40px rgba(3, 43, 85, 0.1);
+  --shadow-sm: 0 6px 16px rgba(3, 43, 85, 0.08);
+}
+
+@theme inline {
+  --color-navy: var(--brand-navy);
+  --color-navy-deep: var(--brand-navy-deep);
+  --color-red: var(--brand-red);
+  --color-red-deep: var(--brand-red-deep);
+  --color-marigold: var(--marigold);
+  --color-marigold-deep: var(--marigold-deep);
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+
+  --font-display: var(--font-lora);
+  --font-body: var(--font-inter);
+}
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display), Georgia, "Iowan Old Style",
+      "Palatino Linotype", "Book Antiqua", serif;
+  }
+
+  .rule {
+    background: var(--rule);
+  }
+
+  .container-max {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-red);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--brand-navy);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-primary:hover {
+    background: var(--brand-navy-deep);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--brand-navy);
+    border: 1px solid var(--line);
+  }
+
+  .btn-outline:hover {
+    background: var(--paper-2);
+  }
+
+  .btn-marigold {
+    background: var(--marigold);
+    color: #fff;
+  }
+
+  .btn-marigold:hover {
+    background: var(--marigold-deep);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-sm);
+  }
+}
