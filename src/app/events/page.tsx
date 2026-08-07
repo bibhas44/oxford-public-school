@@ -28,7 +28,7 @@ export default function EventsPage() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-faint">
                   {event.date}
                 </p>
-                <h2 className="mt-1 font-display text-lg font-semibold text-navy">
+                <h2 className="mt-1 font-display text-lg font-semibold text-ink">
                   {event.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">

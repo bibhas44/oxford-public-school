@@ -1,3 +1,6 @@
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const site = {
   name: "Oxford Public School",
   place: "Kotulpur",
@@ -22,6 +25,23 @@ export const navLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
+
+export const primaryNavLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/academics", label: "Academics" },
+  { href: "/admission", label: "Admission" },
+];
+
+export const schoolLifeLinks = [
+  { href: "/notice-board", label: "Notice Board" },
+  { href: "/important-dates", label: "Important Dates" },
+  { href: "/co-curricular", label: "Co-curricular" },
+  { href: "/events", label: "Events & News" },
+  { href: "/blog", label: "Blog" },
+];
+
+export const contactNavLink = { href: "/contact", label: "Contact" };
 
 export const stats = [
   { label: "Instruction & materials", value: "English Medium" },

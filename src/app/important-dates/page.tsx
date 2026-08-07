@@ -25,7 +25,7 @@ export default function ImportantDatesPage() {
                   className="flex flex-wrap items-center justify-between gap-3 p-6"
                 >
                   <div>
-                    <p className="font-display text-base font-semibold text-navy">
+                    <p className="font-display text-base font-semibold text-ink">
                       {d.title}
                     </p>
                     {d.note && <p className="mt-1 text-sm text-faint">{d.note}</p>}

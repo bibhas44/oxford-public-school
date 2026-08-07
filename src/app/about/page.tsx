@@ -59,7 +59,7 @@ export default function AboutPage() {
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             <div className="card p-6">
-              <h2 className="font-display text-lg font-semibold text-navy">
+              <h2 className="font-display text-lg font-semibold text-ink">
                 Our Mission
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -70,7 +70,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="card p-6">
-              <h2 className="font-display text-lg font-semibold text-navy">
+              <h2 className="font-display text-lg font-semibold text-ink">
                 Our Vision
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -92,7 +92,7 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <div key={v.title} className="card p-6">
-                <h3 className="font-display text-base font-semibold text-navy">
+                <h3 className="font-display text-base font-semibold text-ink">
                   {v.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -115,7 +115,7 @@ export default function AboutPage() {
             {team.map((member) => (
               <div key={member.role} className="card p-6">
                 <p className="eyebrow">{member.role}</p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-navy">
+                <h3 className="mt-3 font-display text-lg font-semibold text-ink">
                   {member.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -130,7 +130,7 @@ export default function AboutPage() {
       <section>
         <div className="container-max flex flex-wrap items-center justify-between gap-6 py-16 sm:py-20">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-navy">
+            <h2 className="font-display text-2xl font-semibold text-ink">
               Curious about admissions?
             </h2>
             <p className="mt-2 text-sm text-muted">

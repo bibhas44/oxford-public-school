@@ -19,7 +19,7 @@ export default function ContactPage() {
       <section>
         <div className="container-max grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
           <div className="card p-8">
-            <h2 className="font-display text-lg font-semibold text-navy">
+            <h2 className="font-display text-lg font-semibold text-ink">
               Send us a message
             </h2>
             <p className="mt-2 text-sm text-muted">
@@ -33,7 +33,7 @@ export default function ContactPage() {
               encType="text/plain"
             >
               <div>
-                <label className="text-sm font-medium text-navy" htmlFor="name">
+                <label className="text-sm font-medium text-ink" htmlFor="name">
                   Name
                 </label>
                 <input
@@ -44,7 +44,7 @@ export default function ContactPage() {
                 />
               </div>
               <div>
-                <label className="text-sm font-medium text-navy" htmlFor="email">
+                <label className="text-sm font-medium text-ink" htmlFor="email">
                   Email
                 </label>
                 <input
@@ -56,7 +56,7 @@ export default function ContactPage() {
                 />
               </div>
               <div>
-                <label className="text-sm font-medium text-navy" htmlFor="message">
+                <label className="text-sm font-medium text-ink" htmlFor="message">
                   Message
                 </label>
                 <textarea
@@ -75,24 +75,24 @@ export default function ContactPage() {
 
           <div className="space-y-6">
             <div className="card p-8">
-              <h2 className="font-display text-lg font-semibold text-navy">
+              <h2 className="font-display text-lg font-semibold text-ink">
                 Contact us for any inquiries or support
               </h2>
               <div className="mt-4 space-y-3 text-sm">
                 <p>
-                  <span className="font-semibold text-navy">Email: </span>
-                  <a href={`mailto:${site.email}`} className="text-red hover:underline">
+                  <span className="font-semibold text-ink">Email: </span>
+                  <a href={`mailto:${site.email}`} className="break-all text-red hover:underline">
                     {site.email}
                   </a>
                 </p>
                 <p>
-                  <span className="font-semibold text-navy">Phone: </span>
+                  <span className="font-semibold text-ink">Phone: </span>
                   <a href={`tel:${site.phone}`} className="text-red hover:underline">
                     {site.phone}
                   </a>
                 </p>
                 <p>
-                  <span className="font-semibold text-navy">Address: </span>
+                  <span className="font-semibold text-ink">Address: </span>
                   {site.address}
                 </p>
               </div>
@@ -100,7 +100,7 @@ export default function ContactPage() {
                 href={site.facebook}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-block text-sm font-semibold text-navy hover:underline"
+                className="mt-4 inline-block text-sm font-semibold text-ink hover:underline"
               >
                 Follow us on Facebook →
               </a>
