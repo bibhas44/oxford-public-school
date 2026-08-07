@@ -66,7 +66,7 @@ export default function Footer() {
           </h3>
           <ul className="mt-4 space-y-2 text-sm text-white/60">
             <li>
-              <a href={`mailto:${site.email}`} className="hover:text-white">
+              <a href={`mailto:${site.email}`} className="break-all hover:text-white">
                 {site.email}
               </a>
             </li>

@@ -28,7 +28,7 @@ export default function BlogPage() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-faint">
                   {post.date}
                 </p>
-                <h2 className="mt-2 font-display text-lg font-semibold text-navy">
+                <h2 className="mt-2 font-display text-lg font-semibold text-ink">
                   {post.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -38,7 +38,7 @@ export default function BlogPage() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-navy/5 px-3 py-1 text-xs font-medium text-navy"
+                      className="rounded-full bg-navy/5 px-3 py-1 text-xs font-medium text-ink"
                     >
                       {tag}
                     </span>

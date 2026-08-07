@@ -22,11 +22,11 @@ export default function CoCurricularPage() {
           <div className="grid gap-6 md:grid-cols-3">
             {coCurricular.map((item) => (
               <div key={item.title} className="card overflow-hidden">
-                <div className="flex aspect-[4/3] items-center justify-center bg-navy/5 text-xs uppercase tracking-wide text-navy/50">
+                <div className="flex aspect-[4/3] items-center justify-center bg-navy/5 text-xs uppercase tracking-wide text-ink/50">
                   [ {item.tag} ]
                 </div>
                 <div className="p-6">
-                  <h3 className="font-display text-lg font-semibold text-navy">
+                  <h3 className="font-display text-lg font-semibold text-ink">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -43,7 +43,7 @@ export default function CoCurricularPage() {
         <div className="container-max py-16 sm:py-20">
           <div className="card flex flex-wrap items-center justify-between gap-4 p-8">
             <div>
-              <h2 className="font-display text-lg font-semibold text-navy">
+              <h2 className="font-display text-lg font-semibold text-ink">
                 ▶ Facebook video — Highlights
               </h2>
               <p className="mt-1 text-sm text-muted">

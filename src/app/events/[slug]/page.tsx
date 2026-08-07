@@ -38,7 +38,7 @@ export default async function EventDetailPage({
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-faint">
           {event.date}
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
           {event.title}
         </h1>
         <p className="mt-6 text-base leading-relaxed text-muted">{event.body}</p>

@@ -59,7 +59,7 @@ export default function AcademicsPage() {
             {academicStages.map((stage) => (
               <div key={stage.stage} className="card p-6">
                 <p className="eyebrow">{stage.stage}</p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-navy">
+                <h3 className="mt-3 font-display text-lg font-semibold text-ink">
                   {stage.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -83,7 +83,7 @@ export default function AcademicsPage() {
               {subjects.map((s) => (
                 <span
                   key={s}
-                  className="rounded-full border border-line bg-card px-4 py-2 text-sm font-medium text-navy"
+                  className="rounded-full border border-line bg-card px-4 py-2 text-sm font-medium text-ink"
                 >
                   {s}
                 </span>
@@ -93,7 +93,7 @@ export default function AcademicsPage() {
           <div className="space-y-6">
             {approach.map((a) => (
               <div key={a.title} className="card p-6">
-                <h3 className="font-display text-base font-semibold text-navy">
+                <h3 className="font-display text-base font-semibold text-ink">
                   {a.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -108,7 +108,7 @@ export default function AcademicsPage() {
       <section>
         <div className="container-max flex flex-wrap items-center justify-between gap-6 py-16 sm:py-20">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-navy">
+            <h2 className="font-display text-2xl font-semibold text-ink">
               See academics in action
             </h2>
             <p className="mt-2 text-sm text-muted">

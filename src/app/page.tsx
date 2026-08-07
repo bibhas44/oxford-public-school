@@ -22,7 +22,7 @@ export default function Home() {
         <div className="container-max grid gap-12 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
           <div>
             <p className="eyebrow">C.B.S.E. Primary School · Kotulpur</p>
-            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-navy sm:text-5xl">
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
               Where the first pages of learning are written with{" "}
               <span className="text-red">care</span>.
             </h1>
@@ -50,7 +50,7 @@ export default function Home() {
                   <p className="text-xs uppercase tracking-wide text-faint">
                     {s.label}
                   </p>
-                  <p className="mt-1 font-display text-lg font-semibold text-navy">
+                  <p className="mt-1 font-display text-lg font-semibold text-ink">
                     {s.value}
                   </p>
                 </div>
@@ -114,7 +114,7 @@ export default function Home() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="card p-6">
-              <h3 className="font-display text-lg font-semibold text-navy">
+              <h3 className="font-display text-lg font-semibold text-ink">
                 Our Mission
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -125,7 +125,7 @@ export default function Home() {
               </p>
             </div>
             <div className="card p-6">
-              <h3 className="font-display text-lg font-semibold text-navy">
+              <h3 className="font-display text-lg font-semibold text-ink">
                 Our Vision
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -150,7 +150,7 @@ export default function Home() {
             {academicStages.map((stage) => (
               <div key={stage.stage} className="card p-6">
                 <p className="eyebrow">{stage.stage}</p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-navy">
+                <h3 className="mt-3 font-display text-lg font-semibold text-ink">
                   {stage.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -173,11 +173,11 @@ export default function Home() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {coCurricular.map((item) => (
               <div key={item.title} className="card overflow-hidden">
-                <div className="flex aspect-[4/3] items-center justify-center bg-navy/5 text-xs uppercase tracking-wide text-navy/50">
+                <div className="flex aspect-[4/3] items-center justify-center bg-navy/5 text-xs uppercase tracking-wide text-ink/50">
                   [ {item.tag} ]
                 </div>
                 <div className="p-6">
-                  <h3 className="font-display text-lg font-semibold text-navy">
+                  <h3 className="font-display text-lg font-semibold text-ink">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -188,7 +188,7 @@ export default function Home() {
             ))}
           </div>
           <div className="card mt-10 flex flex-wrap items-center justify-between gap-4 p-6">
-            <p className="text-sm font-medium text-navy">
+            <p className="text-sm font-medium text-ink">
               ▶ Facebook video — Highlights
             </p>
             <div className="flex gap-4">
@@ -202,7 +202,7 @@ export default function Home() {
               </a>
               <Link
                 href="/co-curricular"
-                className="text-sm font-semibold text-navy hover:underline"
+                className="text-sm font-semibold text-ink hover:underline"
               >
                 View full gallery
               </Link>
@@ -223,7 +223,7 @@ export default function Home() {
             {team.map((member) => (
               <div key={member.role} className="card p-6">
                 <p className="eyebrow">{member.role}</p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-navy">
+                <h3 className="mt-3 font-display text-lg font-semibold text-ink">
                   {member.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -272,7 +272,7 @@ export default function Home() {
 
           <div className="mt-10 grid gap-10 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <h3 className="font-display text-lg font-semibold text-navy">
+              <h3 className="font-display text-lg font-semibold text-ink">
                 Upcoming events
               </h3>
               <div className="mt-4 space-y-4">
@@ -285,7 +285,7 @@ export default function Home() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-faint">
                       {event.date}
                     </p>
-                    <h4 className="mt-1 font-display text-base font-semibold text-navy">
+                    <h4 className="mt-1 font-display text-base font-semibold text-ink">
                       {event.title}
                     </h4>
                     <p className="mt-2 text-sm text-muted">
@@ -301,7 +301,7 @@ export default function Home() {
                 View all events
               </Link>
 
-              <h3 className="mt-10 font-display text-lg font-semibold text-navy">
+              <h3 className="mt-10 font-display text-lg font-semibold text-ink">
                 Notice board
               </h3>
               <div className="card mt-4 divide-y divide-rule">
@@ -310,7 +310,7 @@ export default function Home() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-faint">
                       {n.date}
                     </p>
-                    <h4 className="mt-1 font-display text-base font-semibold text-navy">
+                    <h4 className="mt-1 font-display text-base font-semibold text-ink">
                       {n.title}
                     </h4>
                     <p className="mt-1 text-sm text-muted">{n.description}</p>
@@ -327,7 +327,7 @@ export default function Home() {
 
             <div>
               <div className="card p-6">
-                <h3 className="font-display text-lg font-semibold text-navy">
+                <h3 className="font-display text-lg font-semibold text-ink">
                   Important dates
                 </h3>
                 <ul className="mt-4 space-y-4">
@@ -337,7 +337,7 @@ export default function Home() {
                       className="flex items-start justify-between gap-3 border-b border-rule pb-3 last:border-none last:pb-0"
                     >
                       <div>
-                        <p className="text-sm font-medium text-navy">
+                        <p className="text-sm font-medium text-ink">
                           {d.title}
                         </p>
                         {d.note && (
@@ -380,7 +380,7 @@ export default function Home() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-faint">
                   {post.date}
                 </p>
-                <h3 className="mt-2 font-display text-lg font-semibold text-navy">
+                <h3 className="mt-2 font-display text-lg font-semibold text-ink">
                   {post.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -390,7 +390,7 @@ export default function Home() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-navy/5 px-3 py-1 text-xs font-medium text-navy"
+                      className="rounded-full bg-navy/5 px-3 py-1 text-xs font-medium text-ink"
                     >
                       {tag}
                     </span>
@@ -427,7 +427,7 @@ export default function Home() {
                 <p className="font-display text-2xl font-semibold text-marigold">
                   {step.step}
                 </p>
-                <h3 className="mt-2 font-display text-base font-semibold text-navy">
+                <h3 className="mt-2 font-display text-base font-semibold text-ink">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm text-muted">{step.description}</p>
@@ -467,7 +467,7 @@ export default function Home() {
             </p>
             <p className="mt-3 text-sm text-white/70">
               Email:{" "}
-              <a href={`mailto:${site.email}`} className="underline">
+              <a href={`mailto:${site.email}`} className="break-all underline">
                 {site.email}
               </a>
             </p>

@@ -9,17 +9,44 @@
   --marigold-deep: #a86a1a;
 
   --paper: #fbf8f1;
-  --paper-2: #f2ecdd;
+  --paper-2: rgba(0, 43, 91, 0.035);
   --card: #ffffff;
 
   --text: #1d2634;
   --muted: #5c6577;
   --faint: #8991a0;
+  --ink: var(--brand-navy);
+  --red-ink: var(--brand-red);
 
   --line: rgba(3, 43, 85, 0.14);
   --rule: rgba(3, 43, 85, 0.07);
   --shadow: 0 18px 40px rgba(3, 43, 85, 0.1);
   --shadow-sm: 0 6px 16px rgba(3, 43, 85, 0.08);
+
+  --rule-line: rgba(0, 43, 91, 0.07);
+  --margin-line: rgba(139, 30, 45, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #060f1c;
+    --paper-2: rgba(255, 255, 255, 0.035);
+    --card: #0e1c30;
+
+    --text: #e8edf6;
+    --muted: #aab6c8;
+    --faint: #7c8a9c;
+    --ink: #dbe7f8;
+    --red-ink: #e2727f;
+
+    --line: rgba(255, 255, 255, 0.14);
+    --rule: rgba(255, 255, 255, 0.08);
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.4);
+
+    --rule-line: rgba(255, 255, 255, 0.06);
+    --margin-line: rgba(224, 97, 111, 0.3);
+  }
 }
 
 @theme inline {
@@ -37,22 +64,60 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
+  --color-ink: var(--ink);
+  --color-red-ink: var(--red-ink);
 
   --color-line: var(--line);
   --color-rule: var(--rule);
 
-  --font-display: var(--font-lora);
-  --font-body: var(--font-inter);
+  --font-display: var(--font-poppins);
+  --font-body: var(--font-poppins);
 }
 
 body {
-  background: var(--paper);
+  background-color: var(--paper);
   color: var(--text);
   font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, Helvetica, Arial, sans-serif;
 }
 
 @layer components {
+  .site-shell {
+    position: relative;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--rule-line) 0,
+      var(--rule-line) 1px,
+      transparent 1px,
+      transparent 34px
+    );
+  }
+
+  @media (min-width: 1024px) {
+    .site-shell {
+      background-image: repeating-linear-gradient(
+          to bottom,
+          var(--rule-line) 0,
+          var(--rule-line) 1px,
+          transparent 1px,
+          transparent 34px
+        ),
+        linear-gradient(
+          to right,
+          transparent 0,
+          transparent 95px,
+          var(--margin-line) 95px,
+          var(--margin-line) 96px,
+          transparent 96px,
+          transparent 100%
+        );
+    }
+  }
+
   .font-display {
     font-family: var(--font-display), Georgia, "Iowan Old Style",
       "Palatino Linotype", "Book Antiqua", serif;
@@ -75,7 +140,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--brand-red);
+    color: var(--red-ink);
   }
 
   .btn {
@@ -107,7 +172,7 @@ body {
 
   .btn-outline {
     background: transparent;
-    color: var(--brand-navy);
+    color: var(--ink);
     border: 1px solid var(--line);
   }
 

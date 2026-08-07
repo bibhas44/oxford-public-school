@@ -38,14 +38,14 @@ export default async function BlogPostPage({
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-faint">
           {post.date}
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
           {post.title}
         </h1>
         <div className="mt-4 flex gap-2">
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-navy/5 px-3 py-1 text-xs font-medium text-navy"
+              className="rounded-full bg-navy/5 px-3 py-1 text-xs font-medium text-ink"
             >
               {tag}
             </span>
