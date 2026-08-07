@@ -13,6 +13,40 @@ export const site = {
   facebook: "https://www.facebook.com/oxford.kotulpur/",
 };
 
+export const motto = {
+  title: "Discover the Joy of Learning",
+  paragraphs: [
+    "Learning is a lifelong journey filled with curiosity, creativity, imagination, and discovery. Our motto reflects our belief that every child learns best in an environment that inspires happiness, confidence, and meaningful engagement.",
+    "At Oxford Public School, we encourage students to ask questions, think independently, solve problems creatively, and develop a lifelong love for learning. We strive to create an atmosphere where education becomes an enjoyable experience that nurtures academic excellence, character, and personal growth.",
+  ],
+};
+
+export const welcomeParagraphs = [
+  "Welcome to Oxford Public School, a co-educational English medium institution dedicated to nurturing young minds through quality education, strong values, and holistic development. Our school is committed to providing a joyful, inclusive, and stimulating learning environment where every child is encouraged to discover, explore, innovate, and excel.",
+  "Inspired by the educational philosophy of the CBSE curriculum and the vision of the National Education Policy (NEP) 2020, we believe that education is not merely about academic success but about developing confident, compassionate, responsible, and lifelong learners.",
+  "Currently offering education from Nursery to Class V, Oxford Public School is steadily progressing towards its vision of becoming a full-fledged Senior Secondary School (Nursery to Class XII), providing students with a continuous and enriching educational journey.",
+];
+
+export const visionText =
+  "To become a center of excellence in education by nurturing confident, compassionate, innovative, and responsible global citizens who are equipped with knowledge, values, creativity, leadership skills, and a lifelong passion for learning.";
+
+export const missionPoints = [
+  "To provide quality education in a safe, caring, and inclusive environment.",
+  "To build strong academic foundations through meaningful learning experiences.",
+  "To encourage critical thinking, creativity, and problem-solving skills.",
+  "To promote discipline, honesty, integrity, empathy, and respect.",
+  "To foster leadership, teamwork, and effective communication.",
+  "To integrate technology with modern teaching and learning practices.",
+  "To nurture physical fitness, emotional well-being, and environmental awareness.",
+  "To prepare students for higher education and future opportunities with confidence and competence.",
+];
+
+export const aboutIntroParagraphs = [
+  "Oxford Public School is committed to providing quality education that empowers every learner to achieve academic excellence while developing strong moral values, leadership qualities, creativity, and social responsibility.",
+  "We believe that every child possesses unique talents and abilities. Our experienced educators guide students through activity-based, experiential, and child-centred learning experiences that encourage curiosity, innovation, and independent thinking.",
+  "The school provides a safe, inclusive, and nurturing environment where children grow intellectually, emotionally, socially, physically, and ethically.",
+];
+
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
