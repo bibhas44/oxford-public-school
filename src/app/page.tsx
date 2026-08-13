@@ -1,17 +1,22 @@
 import Link from "next/link";
 import SectionHeading from "@/components/SectionHeading";
 import {
+  aboutIntroParagraphs,
   academicStages,
   admissionSteps,
   blogPosts,
   coCurricular,
   events,
   importantDates,
+  missionPoints,
+  motto,
   notices,
   site,
   stats,
   team,
   testimonials,
+  visionText,
+  welcomeParagraphs,
 } from "@/lib/data";
 
 export default function Home() {
@@ -71,37 +76,46 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Welcome */}
+      {/* Motto */}
       <section className="border-b border-line">
         <div className="container-max py-16 sm:py-20">
           <SectionHeading
-            eyebrow="Welcome"
-            title="A nurturing space where every child's potential is recognised"
+            eyebrow="Our Motto"
+            title={motto.title}
             center
           />
-          <p className="mx-auto mt-6 max-w-3xl text-center text-base leading-relaxed text-muted">
-            Oxford Public School warmly welcomes you to a nurturing space
-            where every child&rsquo;s potential is recognised and celebrated.
-            We believe education goes beyond academics — it shapes confident,
-            curious, and responsible individuals. With a strong C.B.S.E.
-            foundation and child-centric teaching methods, we focus on
-            conceptual clarity, critical thinking, and hands-on learning. Our
-            STEM/STEAM activities and co-curricular programmes build
-            creativity and problem-solving skills, while an emphasis on
-            values, discipline, health, and wellbeing keeps every child safe
-            and supported.
-          </p>
+          <div className="mx-auto mt-6 max-w-3xl space-y-4 text-center text-base leading-relaxed text-muted">
+            {motto.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Welcome */}
+      <section className="border-b border-line bg-paper-2">
+        <div className="container-max py-16 sm:py-20">
+          <SectionHeading
+            eyebrow="Welcome"
+            title="Welcome to Oxford Public School"
+            center
+          />
+          <div className="mx-auto mt-6 max-w-3xl space-y-4 text-center text-base leading-relaxed text-muted">
+            {welcomeParagraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* About */}
-      <section className="border-b border-line bg-paper-2">
+      <section className="border-b border-line">
         <div className="container-max grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
           <div>
             <SectionHeading
               eyebrow="About the school"
               title="A supportive environment for curiosity, discipline, and growth"
-              description="We aim to help every child build strong fundamentals, good habits, and confidence — supported by caring teachers, structured learning, and co-curricular experiences."
+              description={aboutIntroParagraphs[0]}
             />
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/about" className="btn btn-primary">
@@ -117,21 +131,21 @@ export default function Home() {
               <h3 className="font-display text-lg font-semibold text-ink">
                 Our Mission
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                To provide high-quality primary education in an English
-                medium setting, aligned with C.B.S.E. curriculum, while
-                nurturing character, discipline, and foundational skills for
-                future success.
-              </p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+                {missionPoints.map((point, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="mt-1 h-1.5 w-1.5 flex-none rounded-full bg-marigold" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="card p-6">
               <h3 className="font-display text-lg font-semibold text-ink">
                 Our Vision
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                To be a trusted school in Kotulpur where learning is joyful,
-                modern, and purposeful — helping students become confident
-                learners and responsible citizens.
+                {visionText}
               </p>
             </div>
           </div>
