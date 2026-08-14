@@ -78,7 +78,7 @@ export default function AdmissionPage() {
               </p>
               <p>
                 <span className="font-semibold text-ink">Phone: </span>
-                <a href={`tel:${site.phone}`} className="text-red hover:underline">
+                <a href={`tel:${site.phoneLink}`} className="text-red hover:underline">
                   {site.phone}
                 </a>
               </p>

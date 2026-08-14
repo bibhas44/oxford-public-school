@@ -55,7 +55,7 @@ const jsonLd = {
   name: site.name,
   description,
   email: site.email,
-  telephone: site.phone,
+  telephone: site.phoneLink,
   url: SITE_URL,
   sameAs: [site.facebook],
   address: {
