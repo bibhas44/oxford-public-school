@@ -3,11 +3,13 @@ export default function SectionHeading({
   title,
   description,
   center = false,
+  descriptionClassName = "",
 }: {
   eyebrow: string;
   title: string;
   description?: string;
   center?: boolean;
+  descriptionClassName?: string;
 }) {
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
@@ -16,7 +18,9 @@ export default function SectionHeading({
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-muted">
+        <p
+          className={`mt-4 text-base leading-relaxed text-muted ${descriptionClassName}`}
+        >
           {description}
         </p>
       )}

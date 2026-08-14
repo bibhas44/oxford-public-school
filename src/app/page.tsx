@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import SectionHeading from "@/components/SectionHeading";
 import {
@@ -8,6 +9,8 @@ import {
   coCurricular,
   events,
   importantDates,
+  logoIntro,
+  logoMeaning,
   missionPoints,
   motto,
   notices,
@@ -29,7 +32,7 @@ export default function Home() {
             <p className="eyebrow">C.B.S.E. Primary School · Kotulpur</p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
               Where the first pages of learning are written with{" "}
-              <span className="text-red">care</span>.
+              <span className="text-red">care</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
               {site.strapline}
@@ -76,22 +79,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Motto */}
-      <section className="border-b border-line">
-        <div className="container-max py-16 sm:py-20">
-          <SectionHeading
-            eyebrow="Our Motto"
-            title={motto.title}
-            center
-          />
-          <div className="mx-auto mt-6 max-w-3xl space-y-4 text-center text-base leading-relaxed text-muted">
-            {motto.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Welcome */}
       <section className="border-b border-line bg-paper-2">
         <div className="container-max py-16 sm:py-20">
@@ -108,6 +95,51 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Emblem */}
+      <section className="border-b border-line">
+        <div className="container-max grid gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:items-start">
+          <div className="lg:sticky lg:top-40">
+            <div className="card flex items-center justify-center bg-paper-2 p-8 sm:p-12">
+              <Image
+                src="/images/logo.png"
+                alt={`${site.name} emblem`}
+                width={1400}
+                height={1313}
+                sizes="(min-width: 640px) 24rem, 90vw"
+                className="h-auto w-full max-w-sm"
+              />
+            </div>
+          </div>
+          <div>
+            <SectionHeading
+              eyebrow="Our Emblem"
+              title="The significance of our logo"
+              description={logoIntro}
+            />
+            <dl className="mt-8 space-y-6">
+              {logoMeaning.map((item) => (
+                <div key={item.element} className="border-l-2 border-marigold pl-4">
+                  <dt className="font-display text-base font-semibold text-ink">
+                    {item.element}
+                  </dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-muted">
+                    {item.description}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-8 rounded-xl bg-paper-2 p-5 text-center">
+              <span className="block font-display text-lg font-semibold text-ink">
+                सा विद्या या विमुक्तये
+              </span>
+              <span className="mt-1 block text-sm text-muted">
+                True Knowledge Is That Which Liberates
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* About */}
       <section className="border-b border-line">
         <div className="container-max grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
@@ -116,7 +148,14 @@ export default function Home() {
               eyebrow="About the school"
               title="A supportive environment for curiosity, discipline, and growth"
               description={aboutIntroParagraphs[0]}
+              descriptionClassName="line-clamp-5"
             />
+            <Link
+              href="/about"
+              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-marigold hover:underline"
+            >
+              More <span aria-hidden="true">&rarr;</span>
+            </Link>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/about" className="btn btn-primary">
                 Learn more about us
@@ -127,26 +166,38 @@ export default function Home() {
             </div>
           </div>
           <div className="grid gap-6 sm:grid-cols-2">
-            <div className="card p-6">
+            <div className="card flex h-full flex-col p-6">
               <h3 className="font-display text-lg font-semibold text-ink">
                 Our Mission
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
-                {missionPoints.map((point, i) => (
+                {missionPoints.slice(0, 4).map((point, i) => (
                   <li key={i} className="flex gap-2">
                     <span className="mt-1 h-1.5 w-1.5 flex-none rounded-full bg-marigold" />
                     {point}
                   </li>
                 ))}
               </ul>
+              <Link
+                href="/about#mission-vision"
+                className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-marigold hover:underline"
+              >
+                More <span aria-hidden="true">&rarr;</span>
+              </Link>
             </div>
-            <div className="card p-6">
+            <div className="card flex h-full flex-col p-6">
               <h3 className="font-display text-lg font-semibold text-ink">
                 Our Vision
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 {visionText}
               </p>
+              <Link
+                href="/about#mission-vision"
+                className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-marigold hover:underline"
+              >
+                More <span aria-hidden="true">&rarr;</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -487,13 +538,30 @@ export default function Home() {
             </p>
             <p className="mt-1 text-sm text-white/70">
               Phone:{" "}
-              <a href={`tel:${site.phone}`} className="underline">
+              <a href={`tel:${site.phoneLink}`} className="underline">
                 {site.phone}
               </a>
             </p>
-            <div className="mt-4 flex aspect-video items-center justify-center rounded-xl bg-white/10 text-xs text-white/50">
-              School location map
+            <div className="mt-4 aspect-video overflow-hidden rounded-xl">
+              <iframe
+                src={site.mapEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Oxford Public School location map"
+              />
             </div>
+            <a
+              href={site.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-block text-xs font-semibold text-marigold hover:underline"
+            >
+              Open in Google Maps →
+            </a>
           </div>
         </div>
       </section>

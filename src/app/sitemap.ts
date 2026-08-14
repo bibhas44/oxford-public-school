@@ -12,6 +12,7 @@ const staticRoutes = [
   { path: "/events", priority: 0.6, changeFrequency: "weekly" as const },
   { path: "/blog", priority: 0.6, changeFrequency: "weekly" as const },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" as const },
+  { path: "/career", priority: 0.5, changeFrequency: "monthly" as const },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -45,7 +46,7 @@ export default function Header() {
             >
               {site.email}
             </a>
-            <a href={`tel:${site.phone}`} className="hover:text-white">
+            <a href={`tel:${site.phoneLink}`} className="hover:text-white">
               {site.phone}
             </a>
             <span className="hidden md:inline">{site.place}, West Bengal</span>
@@ -62,23 +63,21 @@ export default function Header() {
       </div>
 
       <div className="border-b border-line bg-paper/95 backdrop-blur">
-        <div className="container-max flex h-20 items-center justify-between gap-4">
+        <div className="container-max flex h-24 items-center justify-between gap-4">
           <Link
             href="/"
             className="flex items-center gap-3"
             onClick={() => setOpen(false)}
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-navy font-display text-lg font-bold text-marigold">
-              OPS
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="font-display text-lg font-semibold text-ink">
-                {site.name}
-              </span>
-              <span className="text-xs tracking-wide text-muted">
-                {site.tagline}
-              </span>
-            </span>
+            <Image
+              src="/images/OPS_HF_Logo.png"
+              alt={site.name}
+              width={11344}
+              height={3280}
+              priority
+              sizes="(min-width: 640px) 240px, 180px"
+              className="h-12 w-auto sm:h-16"
+            />
           </Link>
 
           <nav className="hidden items-center gap-7 xl:flex">

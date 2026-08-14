@@ -49,14 +49,17 @@ export default function AboutPage() {
       />
 
       <section className="border-b border-line">
-        <div className="container-max py-16 sm:py-20">
+        <div className="container-max pt-2 pb-16 sm:pt-4 sm:pb-20">
           <div className="max-w-3xl space-y-4 text-base leading-relaxed text-muted">
             {aboutIntroParagraphs.slice(1).map((p, i) => (
               <p key={i}>{p}</p>
             ))}
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          <div
+            id="mission-vision"
+            className="mt-12 grid gap-6 scroll-mt-40 sm:grid-cols-2"
+          >
             <div className="card p-6">
               <h2 className="font-display text-lg font-semibold text-ink">
                 Our Mission

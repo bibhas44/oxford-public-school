@@ -6,11 +6,16 @@ export const site = {
   place: "Kotulpur",
   tagline: "Kotulpur · C.B.S.E.",
   strapline:
-    "English medium advanced primary school, C.B.S.E. curriculum. Foundation for NEET, IIT-JEE, IAS, IPS, WBCS.",
+    "Inspiring excellence through quality education. Discover the joy of learning ",
   email: "oxfordpublicschoolkotulpur@gmail.com",
-  phone: "9434******",
+  phone: "+91 94349 67205",
+  phoneLink: "+919434967205",
+  whatsapp: "919434967205",
   address: "Mill More, Opposite Bireshwar Cold Store, Kotulpur, West Bengal 722141",
   facebook: "https://www.facebook.com/oxford.kotulpur/",
+  mapUrl: "https://maps.app.goo.gl/QwM4t5GJwqyL46GK6",
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.4082713076573!2d87.60730129999999!3d23.0087771!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f821958ef1e015%3A0x224bdc89af88e783!2sOXFORD%20PUBLIC%20SCHOOL!5e0!3m2!1sen!2sin!4v1786654214581!5m2!1sen!2sin",
 };
 
 export const motto = {
@@ -21,10 +26,48 @@ export const motto = {
   ],
 };
 
+// NOTE: Placeholder interpretation of the emblem — please review and replace
+// with the school's own official wording before publishing.
+export const logoIntro =
+  "Every element of our emblem carries meaning. Together they express what Oxford Public School stands for — knowledge pursued with discipline, and learning that liberates.";
+
+export const logoMeaning = [
+  {
+    element: "The Open Book",
+    description:
+      "At the heart of the emblem, the open book represents knowledge freely offered and the foundation on which every other achievement is built.",
+  },
+  {
+    element: "The Rising Sun",
+    description:
+      "Its rays break behind the book as a new day begins — the dawn of understanding, and the promise each child carries into the classroom.",
+  },
+  {
+    element: "The Pen Nib",
+    description:
+      "Poised at the centre of the open pages, the nib stands for scholarship and self-expression — every student writing their own future.",
+  },
+  {
+    element: "The Laurel Wreath",
+    description:
+      "Encircling the crest, the laurel is the ancient mark of honour and merit, framing our belief that excellence is earned through steady effort.",
+  },
+  {
+    element: "The Seven Stars",
+    description:
+      "A crown of seven stars — one bright centre flanked by four on either side — represents aspiration, and the guidance that keeps young learners on course.",
+  },
+  {
+    element: "Navy & Crimson",
+    description:
+      "Navy speaks of discipline, trust, and steadiness; crimson of energy, warmth, and the courage to begin. Together they set the tone of school life.",
+  },
+];
+
 export const welcomeParagraphs = [
-  "Welcome to Oxford Public School, a co-educational English medium institution dedicated to nurturing young minds through quality education, strong values, and holistic development. Our school is committed to providing a joyful, inclusive, and stimulating learning environment where every child is encouraged to discover, explore, innovate, and excel.",
-  "Inspired by the educational philosophy of the CBSE curriculum and the vision of the National Education Policy (NEP) 2020, we believe that education is not merely about academic success but about developing confident, compassionate, responsible, and lifelong learners.",
-  "Currently offering education from Nursery to Class V, Oxford Public School is steadily progressing towards its vision of becoming a full-fledged Senior Secondary School (Nursery to Class XII), providing students with a continuous and enriching educational journey.",
+  "Welcome to Oxford Public School, where every child is valued, every dream is nurtured, and every achievement is celebrated. We believe that education is not simply about preparing students for examinations—it is about preparing them for life. Our mission is to inspire young minds with knowledge, strengthen them with values, and empower them with the confidence to shape a brighter future. As a co-educational English medium institution, we are committed to providing a safe, inclusive, and stimulating learning environment where curiosity is encouraged, creativity is celebrated, and excellence becomes a way of life. Every child is guided with care, compassion, and respect, enabling them to discover their unique potential and grow into confident, responsible, and compassionate individuals.",
+  "At Oxford Public School, learning extends beyond the classroom. Through academic excellence, character education, co-curricular experiences, and a culture of integrity, we nurture not only capable learners but also thoughtful leaders and responsible citizens who are prepared to make a meaningful contribution to society.",
+  "Guided by our timeless motto, \"सा विद्या या विमुक्तये\" (True Knowledge Is That Which Liberates), we remain committed to providing an education that enlightens the mind, strengthens character, and inspires a lifelong love for learning. At Oxford Public School, we don't just educate minds—we shape character, inspire dreams, and empower every child to discover the joy of learning and the confidence to create a better tomorrow.",
 ];
 
 export const visionText =
@@ -42,9 +85,10 @@ export const missionPoints = [
 ];
 
 export const aboutIntroParagraphs = [
-  "Oxford Public School is committed to providing quality education that empowers every learner to achieve academic excellence while developing strong moral values, leadership qualities, creativity, and social responsibility.",
-  "We believe that every child possesses unique talents and abilities. Our experienced educators guide students through activity-based, experiential, and child-centred learning experiences that encourage curiosity, innovation, and independent thinking.",
-  "The school provides a safe, inclusive, and nurturing environment where children grow intellectually, emotionally, socially, physically, and ethically.",
+  "Oxford Public School is managed under the ideals of Ramakrishna Mission Narendrapur and the guidance of Ashram Praktan Chattra Sanghatan (APCS). Since 1997, the same governing body has been successfully managing educational institutions, bringing with it nearly three decades of excellence in educational leadership, disciplined administration, and value-based learning.\n" +
+  "Inspired by this enduring legacy, Oxford Public School is committed to providing an enriching learning environment where academic excellence, character formation, discipline, and holistic development are equally valued. We believe that education extends beyond the classroom—it is a transformative journey that nurtures intellectual curiosity, critical thinking, creativity, leadership, and a deep sense of social responsibility.",
+  "With dedicated educators, innovative teaching methodologies, technology-enabled classrooms, and a safe, inclusive learning environment, we empower every student to discover their unique potential and develop the confidence, knowledge, and values required to thrive in an ever-changing world.\n" +
+  "At Oxford Public School, we are committed to nurturing lifelong learners, responsible citizens, and compassionate leaders who uphold the highest standards of integrity, excellence, and service to society.",
 ];
 
 export const navLinks = [
@@ -58,6 +102,7 @@ export const navLinks = [
   { href: "/events", label: "Events & News" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
+  { href: "/career", label: "Career" },
 ];
 
 export const primaryNavLinks = [
