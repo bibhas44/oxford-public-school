@@ -70,13 +70,13 @@ export default function Header() {
             onClick={() => setOpen(false)}
           >
             <Image
-              src="/images/OPS_HF_Logo.png"
+              src="/images/OPS_newHF_logo.png"
               alt={site.name}
-              width={11344}
-              height={3280}
+              width={10587}
+              height={2558}
               priority
-              sizes="(min-width: 640px) 240px, 180px"
-              className="h-12 w-auto sm:h-16"
+              sizes="(min-width: 640px) 280px, 210px"
+              className="h-11 w-auto sm:h-14"
             />
           </Link>
 
