@@ -6,7 +6,7 @@ export const site = {
   place: "Kotulpur",
   tagline: "Kotulpur · C.B.S.E.",
   strapline:
-    "Inspiring excellence through quality education. Discover the joy of learning ",
+    "Inspiring excellence through quality education.\nDiscover the joy of learning",
   email: "oxfordpublicschoolkotulpur@gmail.com",
   phone: "+91 94349 67205",
   phoneLink: "+919434967205",
@@ -70,6 +70,38 @@ export const welcomeParagraphs = [
   "Guided by our timeless motto, \"सा विद्या या विमुक्तये\" (True Knowledge Is That Which Liberates), we remain committed to providing an education that enlightens the mind, strengthens character, and inspires a lifelong love for learning. At Oxford Public School, we don't just educate minds—we shape character, inspire dreams, and empower every child to discover the joy of learning and the confidence to create a better tomorrow.",
 ];
 
+// Leadership messages, as supplied by the school. Short enough to show in full
+// on the homepage — no truncation, no separate page.
+//
+// TODO: portraits at public/images/leadership/{headmistress,manager}.jpg
+// (a placeholder renders until those files exist).
+export const leadership = [
+  {
+    slug: "headmistress",
+    deskTitle: "From the Headmistress's desk",
+    photo: "/images/leadership/headmistress.jpg",
+    salutation: "Dear Parents and Students,",
+    message: [
+      "At Oxford Public School, education means nurturing the mind, heart, and character. Each child is unique, and we guide them with care, compassion, and creativity. Through joyful learning and strong values, we strive to build confident, kind, and capable learners.",
+    ],
+    valediction: "Warm regards",
+    name: "Ms. Tripama Sardar",
+    designation: "Headmistress, Oxford Public School",
+  },
+  {
+    slug: "manager",
+    deskTitle: "From the Manager's desk",
+    photo: "/images/leadership/manager.jpg",
+    salutation: "Dear Parents and Guardians,",
+    message: [
+      "It is my pleasure to welcome you to Oxford Public School. Our vision is to provide a safe and nurturing environment where children grow in knowledge and character. We uphold high educational standards with a modern approach rooted in traditional values.",
+    ],
+    valediction: "Sincerely",
+    name: "Mr. Radhashyam Mondal",
+    designation: "Manager, Oxford Public School",
+  },
+];
+
 export const visionText =
   "To become a center of excellence in education by nurturing confident, compassionate, innovative, and responsible global citizens who are equipped with knowledge, values, creativity, leadership skills, and a lifelong passion for learning.";
 
@@ -100,6 +132,8 @@ export const navLinks = [
   { href: "/important-dates", label: "Important Dates" },
   { href: "/co-curricular", label: "Co-curricular" },
   { href: "/events", label: "Events & News" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/faculties", label: "Faculties" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
   { href: "/career", label: "Career" },
@@ -117,13 +151,15 @@ export const schoolLifeLinks = [
   { href: "/important-dates", label: "Important Dates" },
   { href: "/co-curricular", label: "Co-curricular" },
   { href: "/events", label: "Events & News" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/faculties", label: "Faculties" },
   { href: "/blog", label: "Blog" },
 ];
 
 export const contactNavLink = { href: "/contact", label: "Contact" };
 
 export const stats = [
-  { label: "Instruction & materials", value: "English Medium" },
+  { label: "Instruction & materials", value: "English Medium \n(A co-ed school)" },
   { label: "Curriculum aligned", value: "C.B.S.E." },
   { label: "Core age focus", value: "Primary Years" },
   { label: "Campus", value: "Kotulpur" },
@@ -168,6 +204,60 @@ export const coCurricular = [
     title: "Cultural Program",
     description:
       "Music, dance, and recitation that give every child a stage to grow in confidence.",
+  },
+  {
+    tag: "co-curricular activities",
+    title: "Co-curricular activities",
+    description:
+      "Music, dance, and recitation that give every child a stage to grow in confidence.",
+  },
+];
+
+// Homepage "Learning beyond textbooks" grid — gallery category tiles. Each tile
+// shows the first/cover image of its category and links through to that
+// category's gallery. Kept separate from `coCurricular` (which drives
+// /co-curricular) because this set is broader — it spans academics and faculty.
+//
+// Tile covers are read automatically from the first image in each category
+// folder (see lib/gallery.ts) — nothing to update here when photos are added.
+// Faculties links to its own page; the rest open the combined gallery with
+// their own category sorted to the top.
+export const learningAreas = [
+  {
+    slug: "sports",
+    title: "Sports",
+    description: "Daily physical activity, games, and friendly competition.",
+    href: "/gallery/sports",
+  },
+  {
+    slug: "cultural-program",
+    title: "Cultural Program",
+    description: "Music, dance, and recitation on a stage of their own.",
+    href: "/gallery/cultural-program",
+  },
+  {
+    slug: "academic",
+    title: "Academic",
+    description: "Classroom learning mapped to the C.B.S.E. curriculum.",
+    href: "/gallery/academic",
+  },
+  {
+    slug: "co-curricular",
+    title: "Co-curricular Activities",
+    description: "Clubs and hands-on sessions beyond the syllabus.",
+    href: "/gallery/co-curricular",
+  },
+  {
+    slug: "activities",
+    title: "Activities",
+    description: "School life, celebrations, and special days through the year.",
+    href: "/gallery/activities",
+  },
+  {
+    slug: "faculties",
+    title: "Faculties",
+    description: "The teachers and staff who guide every child.",
+    href: "/faculties",
   },
 ];
 

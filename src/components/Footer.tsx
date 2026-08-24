@@ -12,12 +12,12 @@ export default function Footer() {
         <div>
           <span className="inline-flex rounded-xl bg-white px-4 py-3">
             <Image
-              src="/images/OPS_HF_Logo.png"
+              src="/images/OPS_newHF_logo.png"
               alt={site.name}
-              width={11344}
-              height={3280}
-              sizes="220px"
-              className="h-10 w-auto"
+              width={1000}
+              height={242}
+              sizes="180px"
+              className="h-9 w-auto"
             />
           </span>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
