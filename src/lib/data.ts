@@ -1,5 +1,19 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+// Resolved in priority order so the sitemap, robots.txt, canonical URLs, and
+// OG tags always point at the real host:
+//   1. NEXT_PUBLIC_SITE_URL         — set this once a custom domain is live
+//   2. VERCEL_PROJECT_PRODUCTION_URL — stable production domain on Vercel
+//   3. VERCEL_URL                    — per-deployment URL (preview builds)
+//   4. localhost                     — local development
+// Without this chain a deployed build would advertise localhost to crawlers.
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL)
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return "http://localhost:3000";
+}
+
+export const SITE_URL = resolveSiteUrl();
 
 export const site = {
   name: "Oxford Public School",
@@ -10,8 +24,9 @@ export const site = {
   email: "oxfordpublicschoolkotulpur@gmail.com",
   phone: "+91 94349 67205",
   phoneLink: "+919434967205",
+  officeHours: "Monday to Saturday, 10:00 a.m. – 5:00 p.m.",
   whatsapp: "919434967205",
-  address: "Mill More, Opposite Bireshwar Cold Store, Kotulpur, West Bengal 722141",
+  address: "Mill More, Opposite Bireshwar Cold Store, Kotulpur, Bankura, West Bengal 722141",
   facebook: "https://www.facebook.com/oxford.kotulpur/",
   mapUrl: "https://maps.app.goo.gl/QwM4t5GJwqyL46GK6",
   mapEmbedUrl:
@@ -85,7 +100,7 @@ export const leadership = [
       "At Oxford Public School, education means nurturing the mind, heart, and character. Each child is unique, and we guide them with care, compassion, and creativity. Through joyful learning and strong values, we strive to build confident, kind, and capable learners.",
     ],
     valediction: "Warm regards",
-    name: "Ms. Tripama Sardar",
+    name: "Ms. Triparna Sardar",
     designation: "Headmistress, Oxford Public School",
   },
   {
@@ -116,9 +131,12 @@ export const missionPoints = [
   "To prepare students for higher education and future opportunities with confidence and competence.",
 ];
 
+// Lead paragraph [0] is reused as the About page hero description and as the
+// homepage "About the school" excerpt — keep it self-contained.
 export const aboutIntroParagraphs = [
-  "Oxford Public School is managed under the ideals of Ramakrishna Mission Narendrapur and the guidance of Ashram Praktan Chattra Sanghatan (APCS). Since 1997, the same governing body has been successfully managing educational institutions, bringing with it nearly three decades of excellence in educational leadership, disciplined administration, and value-based learning.\n" +
-  "Inspired by this enduring legacy, Oxford Public School is committed to providing an enriching learning environment where academic excellence, character formation, discipline, and holistic development are equally valued. We believe that education extends beyond the classroom—it is a transformative journey that nurtures intellectual curiosity, critical thinking, creativity, leadership, and a deep sense of social responsibility.",
+  "Oxford Public School is established, managed, and maintained by SEWA Trust. The Trust oversees the school's governance, administration, and long-term development, and its guidance shapes how the school is run day to day — disciplined in its systems, caring in its classrooms, and steady in its commitment to value-based education.",
+  "Under the Trust's stewardship, the school is held to standards that go beyond academics alone. Transparent administration, well-maintained facilities, a safe campus, and the welfare of both students and staff are treated as responsibilities of the institution rather than afterthoughts.",
+  "Guided by these principles, Oxford Public School is committed to providing an enriching learning environment where academic excellence, character formation, discipline, and holistic development are equally valued. We believe that education extends beyond the classroom—it is a transformative journey that nurtures intellectual curiosity, critical thinking, creativity, leadership, and a deep sense of social responsibility.",
   "With dedicated educators, innovative teaching methodologies, technology-enabled classrooms, and a safe, inclusive learning environment, we empower every student to discover their unique potential and develop the confidence, knowledge, and values required to thrive in an ever-changing world.\n" +
   "At Oxford Public School, we are committed to nurturing lifelong learners, responsible citizens, and compassionate leaders who uphold the highest standards of integrity, excellence, and service to society.",
 ];
@@ -130,8 +148,7 @@ export const navLinks = [
   { href: "/admission", label: "Admission" },
   { href: "/notice-board", label: "Notice Board" },
   { href: "/important-dates", label: "Important Dates" },
-  { href: "/co-curricular", label: "Co-curricular" },
-  { href: "/events", label: "Events & News" },
+  { href: "/co-curricular", label: "Co-curricular Activities" },
   { href: "/gallery", label: "Gallery" },
   { href: "/faculties", label: "Faculties" },
   { href: "/blog", label: "Blog" },
@@ -149,8 +166,7 @@ export const primaryNavLinks = [
 export const schoolLifeLinks = [
   { href: "/notice-board", label: "Notice Board" },
   { href: "/important-dates", label: "Important Dates" },
-  { href: "/co-curricular", label: "Co-curricular" },
-  { href: "/events", label: "Events & News" },
+  { href: "/co-curricular", label: "Co-curricular Activities" },
   { href: "/gallery", label: "Gallery" },
   { href: "/faculties", label: "Faculties" },
   { href: "/blog", label: "Blog" },
@@ -161,7 +177,7 @@ export const contactNavLink = { href: "/contact", label: "Contact" };
 export const stats = [
   { label: "Instruction & materials", value: "English Medium \n(A co-ed school)" },
   { label: "Curriculum aligned", value: "C.B.S.E." },
-  { label: "Core age focus", value: "Primary Years" },
+  { label: "Core age focus", value: "Pre-primary to Primary Years" },
   { label: "Campus", value: "Kotulpur" },
 ];
 
@@ -263,22 +279,28 @@ export const learningAreas = [
 
 export const team = [
   {
-    role: "Principal",
-    title: "Academic Leadership",
+    role: "Manager",
+    title: "Governance & Direction",
     description:
-      "Guides learning culture, classroom excellence, and student well-being with a focus on strong foundations.",
+      "Represents SEWA Trust in the running of the school, overseeing administration, infrastructure, and long-term development so that teaching stays the focus of everyone else's day.",
+  },
+  {
+    role: "Headmistress & Academic Co-ordinator",
+    title: "Academic Leadership & Curriculum Support",
+    description:
+      "Guides learning culture, classroom excellence, and student well-being, and supports teachers with lesson planning and evaluation aligned to C.B.S.E. expectations.",
+  },
+  {
+    role: "Teaching Faculty",
+    title: "Bilingual Teaching",
+    description:
+      "Teach in English with Bengali support, so children follow a concept in the language they think in before they express it in the language they are learning.",
   },
   {
     role: "Secretary",
-    title: "Administration",
+    title: "Admin & Support",
     description:
-      "Ensures smooth school operations, parent communication, and a supportive environment for students and staff.",
-  },
-  {
-    role: "Academic Coordinator",
-    title: "Curriculum & Support",
-    description:
-      "Supports teachers with lesson planning and evaluation aligned to C.B.S.E. expectations and student needs.",
+      "Handles office operations, admissions enquiries, records, and parent communication, keeping families and staff well supported through the year.",
   },
 ];
 
@@ -412,9 +434,6 @@ export const admissionSteps = [
 ];
 
 export const admissionDocuments = [
-  "Birth certificate (original + photocopy)",
-  "Passport-size photographs of the student",
-  "Aadhaar card copy of the student and parents/guardians",
-  "Transfer certificate, if applicable (for classes above nursery)",
-  "Address proof",
+  "Aadhaar card of the child — original",
+  "Aadhaar card of the parent or guardian — original",
 ];

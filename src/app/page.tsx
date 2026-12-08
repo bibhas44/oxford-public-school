@@ -6,7 +6,6 @@ import {
   academicStages,
   admissionSteps,
   blogPosts,
-  events,
   importantDates,
   leadership,
   learningAreas,
@@ -32,7 +31,11 @@ export default function Home() {
       <section className="border-b border-line bg-gradient-to-b from-paper-2 to-paper">
         <div className="container-max grid gap-12 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
           <div>
-            <p className="eyebrow">C.B.S.E. Primary School · Kotulpur</p>
+            <div className="eyebrow leading-relaxed">
+              <p>English-medium, co-educational school</p>
+              <p>CBSE-based curriculum</p>
+              <p>Kotulpur, Bankura</p>
+            </div>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
               Where the first pages of learning are written with{" "}
               <span className="text-red">care</span>
@@ -90,10 +93,14 @@ export default function Home() {
             title="Welcome to Oxford Public School"
             center
           />
-          <div className="mx-auto mt-6 max-w-3xl space-y-4 text-center text-base leading-relaxed text-muted">
-            {welcomeParagraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
+          <div className="mx-auto mt-6 max-w-3xl text-center text-base leading-relaxed text-muted">
+            <p className="line-clamp-4">{welcomeParagraphs[0]}</p>
+            <Link
+              href="/about#welcome"
+              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-marigold hover:underline"
+            >
+              Read more <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -365,47 +372,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Events & News */}
+      {/* Notices & dates */}
       <section className="border-b border-line">
         <div className="container-max py-16 sm:py-20">
           <SectionHeading
-            eyebrow="Events & News"
+            eyebrow="Notices & dates"
             title="What's happening"
-            description="Stay updated with events, announcements, and school activities."
+            description="Announcements from the school office and key dates for the session."
           />
 
           <div className="mt-10 grid gap-10 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <h3 className="font-display text-lg font-semibold text-ink">
-                Upcoming events
-              </h3>
-              <div className="mt-4 space-y-4">
-                {events.map((event) => (
-                  <Link
-                    key={event.slug}
-                    href={`/events/${event.slug}`}
-                    className="card block p-5 transition hover:shadow-md"
-                  >
-                    <p className="text-xs font-semibold uppercase tracking-wide text-faint">
-                      {event.date}
-                    </p>
-                    <h4 className="mt-1 font-display text-base font-semibold text-ink">
-                      {event.title}
-                    </h4>
-                    <p className="mt-2 text-sm text-muted">
-                      {event.description}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href="/events"
-                className="mt-4 inline-block text-sm font-semibold text-red hover:underline"
-              >
-                View all events
-              </Link>
-
-              <h3 className="mt-10 font-display text-lg font-semibold text-ink">
                 Notice board
               </h3>
               <div className="card mt-4 divide-y divide-rule">

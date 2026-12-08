@@ -1,14 +1,6 @@
 import Link from "next/link";
 import { GALLERY_CATEGORIES } from "@/lib/gallery";
 
-const LABELS: Record<string, string> = {
-  sports: "Sports",
-  "cultural-program": "Cultural Program",
-  academic: "Academic",
-  "co-curricular": "Co-curricular",
-  activities: "Activities",
-};
-
 /**
  * Category shortcuts for the gallery. These do not filter — every link goes to
  * the same full set of photos, just reordered so the chosen category leads.
@@ -26,7 +18,7 @@ export default function GalleryNav({ active }: { active: string | null }) {
       >
         All photos
       </Link>
-      {GALLERY_CATEGORIES.map((slug) => (
+      {GALLERY_CATEGORIES.map(({ slug, label }) => (
         <Link
           key={slug}
           href={`/gallery/${slug}`}
@@ -36,7 +28,7 @@ export default function GalleryNav({ active }: { active: string | null }) {
               : "border-line text-text/80 hover:border-navy hover:text-ink"
           }`}
         >
-          {LABELS[slug]}
+          {label}
         </Link>
       ))}
     </nav>
