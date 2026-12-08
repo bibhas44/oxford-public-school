@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { navLinks, site } from "@/lib/data";
 
@@ -9,14 +10,16 @@ export default function Footer() {
     <footer className="border-t border-line bg-navy-deep text-white/80">
       <div className="container-max grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-marigold font-display text-lg font-bold text-navy-deep">
-              OPS
-            </span>
-            <span className="font-display text-lg font-semibold text-white">
-              {site.name}
-            </span>
-          </div>
+          <span className="inline-flex rounded-xl bg-white px-4 py-3">
+            <Image
+              src="/images/OPS_newHF_logo.png"
+              alt={site.name}
+              width={1000}
+              height={242}
+              sizes="180px"
+              className="h-9 w-auto"
+            />
+          </span>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
             {site.strapline}
           </p>
@@ -66,12 +69,12 @@ export default function Footer() {
           </h3>
           <ul className="mt-4 space-y-2 text-sm text-white/60">
             <li>
-              <a href={`mailto:${site.email}`} className="hover:text-white">
+              <a href={`mailto:${site.email}`} className="break-all hover:text-white">
                 {site.email}
               </a>
             </li>
             <li>
-              <a href={`tel:${site.phone}`} className="hover:text-white">
+              <a href={`tel:${site.phoneLink}`} className="hover:text-white">
                 {site.phone}
               </a>
             </li>

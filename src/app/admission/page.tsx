@@ -31,7 +31,7 @@ export default function AdmissionPage() {
                 <p className="font-display text-2xl font-semibold text-marigold">
                   {step.step}
                 </p>
-                <h3 className="mt-2 font-display text-base font-semibold text-navy">
+                <h3 className="mt-2 font-display text-base font-semibold text-ink">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm text-muted">{step.description}</p>
@@ -51,7 +51,7 @@ export default function AdmissionPage() {
             <ul className="mt-6 space-y-3">
               {admissionDocuments.map((doc) => (
                 <li key={doc} className="flex items-start gap-3 text-sm text-muted">
-                  <span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-navy/10 text-xs font-bold text-navy">
+                  <span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-navy/10 text-xs font-bold text-ink">
                     ✓
                   </span>
                   {doc}
@@ -61,7 +61,7 @@ export default function AdmissionPage() {
           </div>
 
           <div className="card p-8">
-            <h3 className="font-display text-lg font-semibold text-navy">
+            <h3 className="font-display text-lg font-semibold text-ink">
               Contact Admissions
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -71,19 +71,19 @@ export default function AdmissionPage() {
             </p>
             <div className="mt-6 space-y-3 text-sm">
               <p>
-                <span className="font-semibold text-navy">Email: </span>
-                <a href={`mailto:${site.email}`} className="text-red hover:underline">
+                <span className="font-semibold text-ink">Email: </span>
+                <a href={`mailto:${site.email}`} className="break-all text-red hover:underline">
                   {site.email}
                 </a>
               </p>
               <p>
-                <span className="font-semibold text-navy">Phone: </span>
-                <a href={`tel:${site.phone}`} className="text-red hover:underline">
+                <span className="font-semibold text-ink">Phone: </span>
+                <a href={`tel:${site.phoneLink}`} className="text-red hover:underline">
                   {site.phone}
                 </a>
               </p>
               <p>
-                <span className="font-semibold text-navy">Address: </span>
+                <span className="font-semibold text-ink">Address: </span>
                 {site.address}
               </p>
             </div>

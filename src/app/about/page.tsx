@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
-import { team } from "@/lib/data";
+import {
+  aboutIntroParagraphs,
+  missionPoints,
+  motto,
+  team,
+  visionText,
+  welcomeParagraphs,
+} from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us — Oxford Public School, Kotulpur",
@@ -37,46 +44,55 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About the school"
+        eyebrow="About Us"
         title="A supportive environment for curiosity, discipline, and growth"
-        description="We aim to help every child build strong fundamentals, good habits, and confidence — supported by caring teachers, structured learning, and co-curricular experiences."
+        description={aboutIntroParagraphs[0]}
       />
 
       <section className="border-b border-line">
-        <div className="container-max py-16 sm:py-20">
-          <p className="max-w-3xl text-base leading-relaxed text-muted">
-            Oxford Public School warmly welcomes you to a nurturing space
-            where every child&rsquo;s potential is recognised and celebrated.
-            We believe education goes beyond academics — it shapes confident,
-            curious, and responsible individuals. With a strong C.B.S.E.
-            foundation and child-centric teaching methods, we focus on
-            conceptual clarity, critical thinking, and hands-on learning. Our
-            STEM/STEAM activities and co-curricular programmes build
-            creativity and problem-solving skills, while an emphasis on
-            values, discipline, health, and wellbeing keeps every child safe
-            and supported.
-          </p>
+        <div className="container-max pt-2 pb-16 sm:pt-4 sm:pb-20">
+          <div className="max-w-3xl space-y-4 text-base leading-relaxed text-muted">
+            {aboutIntroParagraphs.slice(1).map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          {/* Full welcome note — the homepage shows an excerpt that links here */}
+          <div id="welcome" className="mt-14 scroll-mt-40">
+            <SectionHeading
+              eyebrow="Welcome"
+              title="Welcome to Oxford Public School"
+            />
+            <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted">
+              {welcomeParagraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </div>
+
+          <div
+            id="mission-vision"
+            className="mt-12 grid gap-6 scroll-mt-40 sm:grid-cols-2"
+          >
             <div className="card p-6">
-              <h2 className="font-display text-lg font-semibold text-navy">
+              <h2 className="font-display text-lg font-semibold text-ink">
                 Our Mission
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                To provide high-quality primary education in an English
-                medium setting, aligned with C.B.S.E. curriculum, while
-                nurturing character, discipline, and foundational skills for
-                future success.
-              </p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+                {missionPoints.map((point, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="mt-1 h-1.5 w-1.5 flex-none rounded-full bg-marigold" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="card p-6">
-              <h2 className="font-display text-lg font-semibold text-navy">
+              <h2 className="font-display text-lg font-semibold text-ink">
                 Our Vision
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                To be a trusted school in Kotulpur where learning is joyful,
-                modern, and purposeful — helping students become confident
-                learners and responsible citizens.
+                {visionText}
               </p>
             </div>
           </div>
@@ -85,6 +101,17 @@ export default function AboutPage() {
 
       <section className="border-b border-line bg-paper-2">
         <div className="container-max py-16 sm:py-20">
+          <SectionHeading eyebrow="Our Motto" title={motto.title} center />
+          <div className="mx-auto mt-6 max-w-3xl space-y-4 text-center text-base leading-relaxed text-muted">
+            {motto.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line">
+        <div className="container-max py-16 sm:py-20">
           <SectionHeading
             eyebrow="What we stand for"
             title="Values that shape every classroom"
@@ -92,7 +119,7 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <div key={v.title} className="card p-6">
-                <h3 className="font-display text-base font-semibold text-navy">
+                <h3 className="font-display text-base font-semibold text-ink">
                   {v.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -111,11 +138,11 @@ export default function AboutPage() {
             title="Our Pillars"
             description="The people who guide academics, discipline, and day-to-day operations."
           />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((member) => (
               <div key={member.role} className="card p-6">
                 <p className="eyebrow">{member.role}</p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-navy">
+                <h3 className="mt-3 font-display text-lg font-semibold text-ink">
                   {member.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -130,7 +157,7 @@ export default function AboutPage() {
       <section>
         <div className="container-max flex flex-wrap items-center justify-between gap-6 py-16 sm:py-20">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-navy">
+            <h2 className="font-display text-2xl font-semibold text-ink">
               Curious about admissions?
             </h2>
             <p className="mt-2 text-sm text-muted">
