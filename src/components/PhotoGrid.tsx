@@ -1,14 +1,5 @@
 import Image from "next/image";
-import type { GalleryImage } from "@/lib/gallery";
-
-const CATEGORY_LABELS: Record<string, string> = {
-  sports: "Sports",
-  "cultural-program": "Cultural Program",
-  academic: "Academic",
-  "co-curricular": "Co-curricular",
-  activities: "Activities",
-  faculties: "Faculties",
-};
+import { categoryLabel, type GalleryImage } from "@/lib/gallery";
 
 export default function PhotoGrid({
   images,
@@ -46,9 +37,9 @@ export default function PhotoGrid({
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          {showCategory && CATEGORY_LABELS[image.category] && (
+          {showCategory && categoryLabel(image.category) && (
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/85 to-transparent px-3 pb-2 pt-8 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
-              {CATEGORY_LABELS[image.category]}
+              {categoryLabel(image.category)}
             </figcaption>
           )}
         </figure>

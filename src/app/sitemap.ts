@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, blogPosts } from "@/lib/data";
-import { GALLERY_CATEGORIES } from "@/lib/gallery";
+import { GALLERY_SLUGS } from "@/lib/gallery";
 
 const staticRoutes = [
   { path: "/", priority: 1, changeFrequency: "monthly" as const },
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
-    ...GALLERY_CATEGORIES.map((category) => ({
+    ...GALLERY_SLUGS.map((category) => ({
       url: `${SITE_URL}/gallery/${category}`,
       changeFrequency: "monthly" as const,
       priority: 0.5,

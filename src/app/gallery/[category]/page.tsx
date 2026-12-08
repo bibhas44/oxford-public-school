@@ -3,20 +3,17 @@ import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import PhotoGrid from "@/components/PhotoGrid";
 import GalleryNav from "@/components/GalleryNav";
-import { GALLERY_CATEGORIES, getGalleryImages } from "@/lib/gallery";
-
-const LABELS: Record<string, string> = {
-  sports: "Sports",
-  "cultural-program": "Cultural Program",
-  academic: "Academic",
-  "co-curricular": "Co-curricular Activities",
-  activities: "Activities",
-};
+import {
+  GALLERY_SLUGS,
+  categoryLabel,
+  getGalleryImages,
+  isGalleryCategory,
+} from "@/lib/gallery";
 
 type Params = { category: string };
 
 export function generateStaticParams() {
-  return GALLERY_CATEGORIES.map((category) => ({ category }));
+  return GALLERY_SLUGS.map((category) => ({ category }));
 }
 
 export async function generateMetadata({
@@ -25,8 +22,8 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { category } = await params;
-  const label = LABELS[category];
-  if (!label) return {};
+  if (!isGalleryCategory(category)) return {};
+  const label = categoryLabel(category);
 
   return {
     title: `${label} Photos — Oxford Public School, Kotulpur`,
@@ -42,10 +39,10 @@ export default async function GalleryCategoryPage({
   const { category } = await params;
 
   // Faculties lives on its own page and is not part of the combined gallery.
-  if (!GALLERY_CATEGORIES.includes(category as never)) notFound();
+  if (!isGalleryCategory(category)) notFound();
 
   const images = getGalleryImages(category);
-  const label = LABELS[category];
+  const label = categoryLabel(category);
 
   return (
     <>

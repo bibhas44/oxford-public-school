@@ -18,19 +18,36 @@ export type GalleryImage = {
   file: string;
 };
 
-/** Categories shown on the combined /gallery page. */
+/**
+ * Categories shown on the combined /gallery page — the single source of truth.
+ * To add one: add an entry here and create the matching folder under
+ * public/images/gallery/<slug>/. Nothing else needs changing.
+ */
 export const GALLERY_CATEGORIES = [
-  "sports",
-  "cultural-program",
-  "academic",
-  "co-curricular",
-  "activities",
+  { slug: "sports", label: "Sports" },
+  { slug: "cultural-program", label: "Cultural Program" },
+  { slug: "academic", label: "Academic" },
+  { slug: "co-curricular", label: "Co-curricular" },
+  { slug: "activities", label: "Activities" },
+  { slug: "art-and-craft", label: "Art & Craft" },
 ] as const;
 
 /** Faculties is deliberately excluded from /gallery and has its own page. */
 export const FACULTY_CATEGORY = "faculties";
+export const FACULTY_LABEL = "Faculties";
 
-export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
+export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number]["slug"];
+
+export const GALLERY_SLUGS = GALLERY_CATEGORIES.map((c) => c.slug);
+
+export function categoryLabel(slug: string): string {
+  if (slug === FACULTY_CATEGORY) return FACULTY_LABEL;
+  return GALLERY_CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
+}
+
+export function isGalleryCategory(slug: string): slug is GalleryCategory {
+  return (GALLERY_SLUGS as readonly string[]).includes(slug);
+}
 
 /** Files in one category folder, sorted by filename for a predictable order. */
 export function readCategory(slug: string): GalleryImage[] {
@@ -85,7 +102,7 @@ export function stableShuffle<T>(items: T[], seed = 20260814): T[] {
  * Sports tile puts Sports on top without hiding the rest.
  */
 export function getGalleryImages(firstCategory?: string): GalleryImage[] {
-  const all = GALLERY_CATEGORIES.flatMap((slug) => readCategory(slug));
+  const all = GALLERY_SLUGS.flatMap((slug) => readCategory(slug));
 
   if (!firstCategory) return stableShuffle(all);
 
