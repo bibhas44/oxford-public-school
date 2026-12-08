@@ -8,6 +8,7 @@ import {
   motto,
   team,
   visionText,
+  welcomeParagraphs,
 } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -54,6 +55,19 @@ export default function AboutPage() {
             {aboutIntroParagraphs.slice(1).map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+          </div>
+
+          {/* Full welcome note — the homepage shows an excerpt that links here */}
+          <div id="welcome" className="mt-14 scroll-mt-40">
+            <SectionHeading
+              eyebrow="Welcome"
+              title="Welcome to Oxford Public School"
+            />
+            <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted">
+              {welcomeParagraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
           </div>
 
           <div
@@ -124,7 +138,7 @@ export default function AboutPage() {
             title="Our Pillars"
             description="The people who guide academics, discipline, and day-to-day operations."
           />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((member) => (
               <div key={member.role} className="card p-6">
                 <p className="eyebrow">{member.role}</p>

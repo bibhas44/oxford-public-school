@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, blogPosts, events } from "@/lib/data";
+import { SITE_URL, blogPosts } from "@/lib/data";
 import { GALLERY_CATEGORIES } from "@/lib/gallery";
 
 const staticRoutes = [
@@ -10,7 +10,6 @@ const staticRoutes = [
   { path: "/notice-board", priority: 0.6, changeFrequency: "weekly" as const },
   { path: "/important-dates", priority: 0.6, changeFrequency: "weekly" as const },
   { path: "/co-curricular", priority: 0.6, changeFrequency: "monthly" as const },
-  { path: "/events", priority: 0.6, changeFrequency: "weekly" as const },
   { path: "/blog", priority: 0.6, changeFrequency: "weekly" as const },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" as const },
   { path: "/career", priority: 0.5, changeFrequency: "monthly" as const },
@@ -27,11 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...GALLERY_CATEGORIES.map((category) => ({
       url: `${SITE_URL}/gallery/${category}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
-    ...events.map((event) => ({
-      url: `${SITE_URL}/events/${event.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),

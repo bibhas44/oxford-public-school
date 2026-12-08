@@ -32,7 +32,7 @@ export default function ContactPage() {
       label: "Phone",
       value: site.phone,
       href: `tel:${site.phoneLink}`,
-      description: "Call the school office during working hours for a quick answer.",
+      description: `Call the school office for a quick answer. ${site.officeHours}`,
       action: "Call the office",
       external: false,
     },
@@ -120,6 +120,10 @@ export default function ContactPage() {
                 <a href={`tel:${site.phoneLink}`} className="text-red hover:underline">
                   {site.phone}
                 </a>
+              </p>
+              <p>
+                <span className="font-semibold text-ink">Office hours: </span>
+                {site.officeHours}
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
