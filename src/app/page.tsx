@@ -25,6 +25,14 @@ import { readCover } from "@/lib/gallery";
 import LeadershipSection from "@/components/LeadershipSection";
 
 export default function Home() {
+  // Only surface gallery tiles that actually have photos — an empty tile reads
+  // as an unfinished site rather than a category awaiting content.
+  const visibleAreas = learningAreas
+    .map((item) => ({ item, cover: readCover(item.slug) }))
+    .filter((entry): entry is { item: typeof entry.item; cover: string } =>
+      Boolean(entry.cover),
+    );
+
   return (
     <>
       {/* Hero */}
@@ -73,13 +81,17 @@ export default function Home() {
           </div>
 
           <div className="relative">
-            <div className="card flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-paper-2">
-              <div className="flex flex-col items-center gap-3 text-faint">
-                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-navy font-display text-2xl font-bold text-marigold">
-                  OPS
-                </span>
-                <p className="text-sm">Campus photo — to be added</p>
-              </div>
+            {/* Emblem stands in until a campus photograph is available. */}
+            <div className="card flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-paper-2 p-8 sm:p-12">
+              <Image
+                src="/images/logo.png"
+                alt={`${site.name} emblem`}
+                width={1400}
+                height={1313}
+                priority
+                sizes="(min-width: 1024px) 28rem, 80vw"
+                className="h-full w-auto max-w-full object-contain"
+              />
             </div>
           </div>
         </div>
@@ -255,28 +267,23 @@ export default function Home() {
             title="Learning beyond textbooks"
             description="Sports, culture, academics, and the people behind it all."
           />
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {learningAreas.map((item) => {
-              const cover = readCover(item.slug);
+          <div className={`mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+            visibleAreas.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"
+          }`}>
+            {visibleAreas.map(({ item, cover }) => {
               return (
               <Link
                 key={item.title}
                 href={item.href}
                 className="card group relative aspect-[3/2] overflow-hidden"
               >
-                {cover ? (
-                  <Image
+                <Image
                     src={cover}
                     alt={item.title}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center bg-navy/5 text-[11px] uppercase tracking-wide text-ink/40">
-                    {item.title} photo — to be added
-                  </div>
-                )}
+                />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/60 to-transparent px-5 pb-4 pt-12">
                   <h3 className="font-display text-lg font-semibold text-white">
                     {item.title}
@@ -389,10 +396,7 @@ export default function Home() {
               <div className="card mt-4 divide-y divide-rule">
                 {notices.map((n) => (
                   <div key={n.title} className="p-5">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-faint">
-                      {n.date}
-                    </p>
-                    <h4 className="mt-1 font-display text-base font-semibold text-ink">
+                    <h4 className="font-display text-base font-semibold text-ink">
                       {n.title}
                     </h4>
                     <p className="mt-1 text-sm text-muted">{n.description}</p>
