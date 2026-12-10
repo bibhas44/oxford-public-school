@@ -364,24 +364,34 @@ export const notices = [
 
 export const importantDates = [
   {
-    title: "New session orientation",
-    date: "2026-04-05",
+    title: "Annual Day",
+    date: "2026-12-11",
+    note: "Tentative",
+  },
+  {
+    title: "Copy Showing",
+    date: "2026-12-19",
+    note: "Term 2, C.T. 3 & 4, Midterm & Post Midterm",
+  },
+  {
+    title: "Christmas Celebration & Winter Carnival",
+    date: "2026-12-24",
     note: "",
   },
   {
-    title: "PTM",
-    date: "2026-04-12",
-    note: "Time slots per class",
+    title: "Winter Vacation",
+    date: "2026-12-25",
+    note: "Until 1 January 2027",
   },
   {
-    title: "First assessment (primary)",
-    date: "2026-06-10",
+    title: "School Reopens",
+    date: "2027-01-04",
     note: "",
   },
   {
-    title: "Half-yearly exams",
-    date: "2026-09-20",
-    note: "",
+    title: "Annual Sports & Vivekananda Jayanti",
+    date: "2027-01-12",
+    note: "National Youth Day",
   },
 ];
 
