@@ -81,13 +81,17 @@ export default function Home() {
           </div>
 
           <div className="relative">
-            <div className="card flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-paper-2">
-              <div className="flex flex-col items-center gap-3 text-faint">
-                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-navy font-display text-2xl font-bold text-marigold">
-                  OPS
-                </span>
-                <p className="text-sm">Campus photo — to be added</p>
-              </div>
+            {/* Emblem stands in until a campus photograph is available. */}
+            <div className="card flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-paper-2 p-8 sm:p-12">
+              <Image
+                src="/images/logo.png"
+                alt={`${site.name} emblem`}
+                width={1400}
+                height={1313}
+                priority
+                sizes="(min-width: 1024px) 28rem, 80vw"
+                className="h-full w-auto max-w-full object-contain"
+              />
             </div>
           </div>
         </div>
