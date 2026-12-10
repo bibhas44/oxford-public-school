@@ -389,10 +389,7 @@ export default function Home() {
               <div className="card mt-4 divide-y divide-rule">
                 {notices.map((n) => (
                   <div key={n.title} className="p-5">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-faint">
-                      {n.date}
-                    </p>
-                    <h4 className="mt-1 font-display text-base font-semibold text-ink">
+                    <h4 className="font-display text-base font-semibold text-ink">
                       {n.title}
                     </h4>
                     <p className="mt-1 text-sm text-muted">{n.description}</p>

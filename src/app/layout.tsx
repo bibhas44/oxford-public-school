@@ -13,7 +13,7 @@ const poppins = Poppins({
 
 const title = "Oxford Public School, Kotulpur";
 const description =
-  "English medium advanced primary school, C.B.S.E. curriculum in Kotulpur, West Bengal. Foundation for NEET, IIT-JEE, IAS, IPS, WBCS.";
+  "English-medium, co-educational school. CBSE-based curriculum. Kotulpur, Bankura.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

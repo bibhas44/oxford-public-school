@@ -20,10 +20,7 @@ export default function NoticeBoardPage() {
           <div className="card divide-y divide-rule">
             {notices.map((n) => (
               <div key={n.title} className="p-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-faint">
-                  {n.date}
-                </p>
-                <h2 className="mt-1 font-display text-lg font-semibold text-ink">
+                <h2 className="font-display text-lg font-semibold text-ink">
                   {n.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">

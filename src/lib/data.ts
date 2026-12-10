@@ -150,7 +150,6 @@ export const navLinks = [
   { href: "/important-dates", label: "Important Dates" },
   { href: "/co-curricular", label: "Co-curricular Activities" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/faculties", label: "Faculties" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
   { href: "/career", label: "Career" },
@@ -168,7 +167,6 @@ export const schoolLifeLinks = [
   { href: "/important-dates", label: "Important Dates" },
   { href: "/co-curricular", label: "Co-curricular Activities" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/faculties", label: "Faculties" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -273,7 +271,7 @@ export const learningAreas = [
     slug: "faculties",
     title: "Faculties",
     description: "The teachers and staff who guide every child.",
-    href: "/faculties",
+    href: "/about",
   },
 ];
 
