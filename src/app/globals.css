@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  /* The brand palette is navy-on-paper; a dark theme renders the navy
+     emblem nearly invisible on dark cards, so the site stays light. */
+  color-scheme: light;
   --brand-navy: #002b5b;
   --brand-navy-deep: #021a38;
   --brand-red: #8b1e2d;
@@ -27,27 +30,6 @@
   --margin-line: rgba(139, 30, 45, 0.22);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #060f1c;
-    --paper-2: rgba(255, 255, 255, 0.035);
-    --card: #0e1c30;
-
-    --text: #e8edf6;
-    --muted: #aab6c8;
-    --faint: #7c8a9c;
-    --ink: #dbe7f8;
-    --red-ink: #e2727f;
-
-    --line: rgba(255, 255, 255, 0.14);
-    --rule: rgba(255, 255, 255, 0.08);
-    --shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-    --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.4);
-
-    --rule-line: rgba(255, 255, 255, 0.06);
-    --margin-line: rgba(224, 97, 111, 0.3);
-  }
-}
 
 @theme inline {
   --color-navy: var(--brand-navy);
